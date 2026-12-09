@@ -361,6 +361,39 @@ tr.editando td { background: var(--panel-2); }
   .total-grande { font-size: 34px; }
 }
 
+.pv-filtros { gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 10px; }
+.pv-filtros label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.pv-filtros .pv-buscar input { min-width: 220px; }
+.pv-filtros .pv-check { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 8px; }
+.pv-tipos { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 8px; }
+.pv-res { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0 10px; }
+.pv-res button { margin-left: auto; }
+.pv-tipo { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pv-tipo.or { background: rgba(46,160,67,.18); }
+.pv-tipo.ge { background: rgba(140,140,160,.18); }
+.pv-lista { max-height: 72vh; overflow: auto; }
+@media (max-width: 700px) {
+  .pv-filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pv-filtros select, .pv-filtros input { width: 100%; min-width: 0; }
+  .pv-filtros .pv-buscar { grid-column: 1 / -1; }
+  .pv-filtros .pv-buscar input { min-width: 0; }
+  .pv-filtros .pv-check { grid-column: 1 / -1; padding-bottom: 0; }
+  .pv-tipos button { font-size: 12px; padding: 5px 10px; }
+  .pv-lista { max-height: 80vh; }
+  /* el renglón en dos líneas: # y producto; abajo tipo, unidades, importe, promedio, ventas y % */
+  table.tabla-pv tr:first-child { display: none; }
+  table.tabla-pv tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 7px 2px; border-bottom: 1px solid rgba(127,127,127,.25); }
+  table.tabla-pv td { display: block; border: 0; padding: 0; text-align: left; font-size: 13px; }
+  table.tabla-pv td.pv-num { min-width: 22px; }
+  table.tabla-pv td.pv-prod { flex: 1 1 calc(100% - 40px); font-size: 14px; }
+  table.tabla-pv td.pv-cat { flex-basis: 100%; padding-left: 32px; font-size: 12px; opacity: .75; }
+  table.tabla-pv td.pv-ti { margin-left: 32px; }
+  table.tabla-pv td[data-et]:not([data-et=""])::before { content: attr(data-et) " "; font-size: 11px; opacity: .65; }
+  table.tabla-pv tr.pv-grupo { border-bottom: 1px solid rgba(127,127,127,.45); padding-top: 12px; }
+  table.tabla-pv tr.pv-grupo td { padding: 0; }
+}
+.pv-lista th { position: sticky; top: 0; z-index: 1; background: var(--panel-2); }
+table.tabla-pv tr.pv-grupo td { padding-top: 14px; border-bottom: 1px solid rgba(127,127,127,.35); }
 .sin-red { max-width: 1250px; margin: 12px auto -18px; padding: 9px 14px; border-radius: 10px; font-size: 14px; line-height: 1.4;
            background: rgba(46,160,67,.14); border: 1px solid rgba(46,160,67,.45); box-sizing: border-box; }
 .sin-red.off { background: rgba(240,160,0,.16); border-color: rgba(240,160,0,.55); }
@@ -1316,7 +1349,7 @@ html[data-navidad="si"] .asis-globo .asis-cat + h3 { margin-top: 8px; }
    Todo lo que mueve plata o stock lo hace la base (todo o nada).
    Por ahora sin pantalla de login: se elige "con qué usuario entrar" arriba a la derecha.
    ===================================================================== */
-const VERSION = 'v119';
+const VERSION = 'v120';
 // Base propia del dueño (Supabase, organización TechPoint) desde el 24/10/2026. Antes: orbe-clientes de José.
 const NUBE = { url: 'https://ihmnfcmkvckhueowkzet.supabase.co', key: 'sb_publishable_fltCybLk39k92dPRant28A_FT8pGJRL' };
 const MEDIOS = ['Efectivo', 'Débito', 'Crédito', 'Transferencia', 'Mercado Pago'];
@@ -2569,7 +2602,7 @@ const sePuedeGuardar = (ruta, arg) => SE_ACTUALIZAN.includes(ruta) && !(ruta ===
 ST.guardadas = {};
 // (las fechas de Ventas y Reportes no van: cada pantalla las acomoda igual al abrirse; si algo difiere, se corrige al llegar los datos)
 const claveGuardada = () => JSON.stringify([location.hash, ST.uid, sucActual(), F.suc, H, R.ocultas, R.cajaTipo, R.cajaQuien, R.cajaSuc, CJ.desde, CJ.hasta,
-  { mes: CP.mes, grupo: CP.grupo, vista: CP.vista, orden: CP.orden, f: CP.f, ev: CP.ev, rep: CP.rep, pf: CP.pf }]);
+  { mes: CP.mes, grupo: CP.grupo, vista: CP.vista, orden: CP.orden, f: CP.f, ev: CP.ev, rep: CP.rep, pf: CP.pf }, PV]);
 for (const t of ['pointerdown', 'keydown', 'input']) document.addEventListener(t, () => { ST.toque = Date.now(); }, { capture: true, passive: true });
 function repintar(r, html) {
   const app = $('app'), scroll = [...app.querySelectorAll('.tabla-scroll')].map(t => t.scrollLeft);
@@ -5557,10 +5590,86 @@ function rangoAtajo(k) {
 const ATAJOS = [['hoy', 'Hoy'], ['ayer', 'Ayer'], ['semana', 'Esta semana'], ['7', 'Últimos 7 días'], ['mes', 'Este mes'], ['pasado', 'Mes pasado'], ['30', 'Últimos 30 días'], ['anio', 'Este año']];
 function atajo(k) { [F.desde, F.hasta] = rangoAtajo(k); F.elegido = true; render(); }
 const SECCIONES = [['objetivos', 'Objetivos'], ['dias', 'Día por día'], ['horarios', 'Días y horarios'], ['vendedores', 'Ventas / proyectados vendedor'], ['ayer', 'Proyección al cierre de ayer'],
-  ['categorias', 'Categorías'], ['productos', 'Productos'], ['fundas', 'Fundas y protectores'], ['clases', 'Originales y genéricos'],
+  ['categorias', 'Categorías'], ['productos', 'Productos'], ['vendidos', 'Productos vendidos'], ['fundas', 'Fundas y protectores'], ['clases', 'Originales y genéricos'],
   ['medios', 'Medios de pago'], ['caja', 'Caja: ingresos y alivios'], ['alivios', 'Alivios de caja'], ['cierresz', 'Cierres Z'], ['clientes', 'Clientes'], ['control', 'Cambios, anulaciones y descuentos'],
   ['hydroglass', 'Hydroglass'], ['cargadores', 'Cargadores']];   // v72 (SQL 055)
 const R = { ocultas: leer('rep-ocultas', []), cajaTipo: '', cajaQuien: '', cajaSuc: '', movs: [] };
+// ---------------------------------------------------------------- Reportes → Productos vendidos (v120, SQL 080)
+// Pedido del dueño 09/12/2026: reportes «dirigidos a productos vendidos», empezando por la lista completa (no sólo el Top 10) con
+// filtros, y «también lista de productos originales vendidos». Todos los productos vendidos del período, con unidades, plata, precio
+// promedio, en cuántas ventas apareció y qué parte de lo vendido es. Vendedor y medio de pago se piden a la base; categoría, tipo
+// (Originales / Genéricos), búsqueda, orden y «agrupar por categoría» se aplican acá, sin volver a pedir. Excel con lo que se ve.
+const PV = { vend: '', medio: '', cat: '', clase: '', q: '', orden: 'importe', agrupar: true };
+const PV_TIPOS = [['', 'Todos'], ['original', 'Originales'], ['generico', 'Genéricos'], ['sin', 'Sin definir']];
+const pvTipo = c => c === 'original' ? '<span class="pv-tipo or">Original</span>' : c === 'generico' ? '<span class="pv-tipo ge">Genérico</span>' : '<span class="suave">—</span>';
+function pvServidor(k, v) { PV[k] = v; render(); }
+function pvFiltro(k, v) { PV[k] = v; const c = $('pv-cuerpo'); if (c) c.innerHTML = pvCuerpo(); }
+// Lo que pasa el filtro de categoría y búsqueda (sinClase: sin mirar el tipo, para contar los botones de tipo)
+function pvLista(sinClase) {
+  const q = PV.q.trim().toLowerCase();
+  return R.pv.filas.filter(f => (!PV.cat || f.categoria === PV.cat)
+    && (sinClase || !PV.clase || (PV.clase === 'sin' ? !f.clase : f.clase === PV.clase))
+    && (!q || `${f.descripcion} ${f.codigo || ''} ${f.marca || ''} ${f.modelo || ''}`.toLowerCase().includes(q)));
+}
+const pvSuma = (l, k) => l.reduce((t, f) => t + +f[k], 0);
+const PV_ORDEN = { importe: (a, b) => b.importe - a.importe || b.unidades - a.unidades, unidades: (a, b) => b.unidades - a.unidades || b.importe - a.importe,
+                   nombre: (a, b) => a.descripcion.localeCompare(b.descripcion) };
+function pvCuerpo() {
+  const d = R.pv, tot = +d.importe, base = pvLista(true), lista = pvLista().sort(PV_ORDEN[PV.orden]);
+  const pctDe = v => tot > 0 ? pct1(v / tot * 100) : '—';
+  const tipos = PV_TIPOS.filter(([k]) => k !== 'sin' || base.some(f => !f.clase)).map(([k, t]) => {
+    const l = k === '' ? base : base.filter(f => k === 'sin' ? !f.clase : f.clase === k);
+    return `<button type="button" class="${PV.clase === k ? 'activa' : ''}" onclick="pvFiltro('clase','${k}')">${t} <b>${pvSuma(l, 'unidades')}</b> u. · ${fmt(pvSuma(l, 'importe'))}</button>`;
+  }).join('');
+  const u = pvSuma(lista, 'unidades'), imp = pvSuma(lista, 'importe');
+  let n = 0;
+  // data-et: el título chico de cada dato en el celular (ahí el renglón va en dos líneas, sin la tabla)
+  const fila = f => `<tr><td class="n suave pv-num">${++n}</td><td class="pv-prod">${esc(f.descripcion)}${f.activo === false ? ' <small class="suave">(dado de baja)</small>' : ''}${f.codigo ? `<br><small class="suave">${esc(f.codigo)}</small>` : ''}</td>
+    ${PV.agrupar ? '' : `<td class="pv-cat">${esc(f.categoria)}</td>`}<td class="pv-ti">${pvTipo(f.clase)}</td><td class="n" data-et="Unid."><b>${f.unidades}</b></td><td class="n" data-et="">${fmt(f.importe)}</td>
+    <td class="n" data-et="Prom.">${+f.unidades > 0 ? fmt(f.importe / f.unidades) : '—'}</td><td class="n" data-et="Ventas">${f.ventas}</td><td class="n" data-et="">${pctDe(f.importe)}</td></tr>`;
+  let cuerpo;
+  if (PV.agrupar) {
+    const g = {};
+    lista.forEach(f => { (g[f.categoria] = g[f.categoria] || []).push(f); });
+    const cats = Object.keys(g).sort((a, b) => PV.orden === 'nombre' ? a.localeCompare(b) : PV.orden === 'unidades' ? pvSuma(g[b], 'unidades') - pvSuma(g[a], 'unidades') : pvSuma(g[b], 'importe') - pvSuma(g[a], 'importe'));
+    cuerpo = cats.map(c => `<tr class="pv-grupo"><td colspan="8"><b>${esc(c)}</b> <span class="suave">· ${g[c].length} ${g[c].length === 1 ? 'producto' : 'productos'} · ${pvSuma(g[c], 'unidades')} u. · ${fmt(pvSuma(g[c], 'importe'))} · ${pctDe(pvSuma(g[c], 'importe'))} de lo vendido</span></td></tr>`
+      + (n = 0, g[c].map(fila).join(''))).join('');   // el número arranca de nuevo en cada categoría
+  } else cuerpo = lista.map(fila).join('');
+  return `<div class="cats pv-tipos" role="group" aria-label="Originales o genéricos">${tipos}</div>
+    <p class="pv-res"><b>${lista.length}</b> ${lista.length === 1 ? 'producto' : 'productos'} · <b>${u}</b> unidades · <b>${fmt(imp)}</b>
+      <span class="suave">(${pctDe(imp)} de lo vendido en el período${PV.vend || PV.medio ? ' con este filtro' : ''})</span>
+      <button type="button" class="sec chico" onclick="pvExcel()" ${lista.length ? '' : 'disabled'}>Descargar Excel</button></p>
+    <div class="tabla-scroll pv-lista"><table class="tabla-pv"><tr><th class="n">#</th><th>Producto</th>${PV.agrupar ? '' : '<th>Categoría</th>'}<th>Tipo</th><th class="n">Unidades</th><th class="n">Importe</th>
+      <th class="n">Precio prom.</th><th class="n">Ventas</th><th class="n">% de lo vendido</th></tr>
+      ${cuerpo || `<tr><td colspan="8" class="suave">${R.pv.filas.length ? 'Ningún producto con ese filtro.' : 'No se vendió nada en el período.'}</td></tr>`}</table></div>`;
+}
+function panelVendidos(d, sid) {
+  if (!d || d.falta) return `<div class="panel"><h2>Productos vendidos</h2><p class="aviso">Esta parte necesita el SQL <b>080</b> corrido en Supabase.</p></div>`;
+  R.pv = d;
+  const cats = [...new Set(d.filas.map(f => f.categoria))].sort((a, b) => a.localeCompare(b));
+  if (PV.cat && !cats.includes(PV.cat)) cats.push(PV.cat);
+  const vends = (sid ? vendedoresDe(sid, true) : ST.ini.usuarios.filter(x => !x.es_local && NIVEL[x.rol] < 4)).slice().sort((a, b) => a.nombre.localeCompare(b.nombre));
+  const op = (v, t, sel) => `<option value="${esc(v)}" ${String(sel) === String(v) ? 'selected' : ''}>${esc(t)}</option>`;
+  return `<div class="panel" id="pv-panel"><h2>Productos vendidos <span class="suave">· todos los del período, no sólo los 10 primeros</span></h2>
+    <p class="suave" style="margin-top:-4px">Los cambios y devoluciones restan. No cuentan las anuladas ni los ajustes de caja y redondeo. «Ventas» = en cuántas ventas salió.</p>
+    <div class="fila pv-filtros">
+      <label>Categoría<select onchange="pvFiltro('cat',this.value)">${op('', 'Todas', PV.cat)}${cats.map(c => op(c, c, PV.cat)).join('')}</select></label>
+      <label>Vendedor<select onchange="pvServidor('vend',this.value)">${op('', 'Todos', PV.vend)}${vends.map(v => op(v.id, v.nombre, PV.vend)).join('')}</select></label>
+      <label>Medio de pago<select onchange="pvServidor('medio',this.value)">${op('', 'Todos', PV.medio)}${MEDIOS.map(m => op(m, m, PV.medio)).join('')}</select></label>
+      <label>Ordenar por<select onchange="pvFiltro('orden',this.value)">${op('importe', 'Plata', PV.orden)}${op('unidades', 'Unidades', PV.orden)}${op('nombre', 'Nombre', PV.orden)}</select></label>
+      <label class="pv-buscar">Buscar<input type="search" value="${esc(PV.q)}" placeholder="nombre, código, marca o modelo" oninput="pvFiltro('q',this.value)"></label>
+      <label class="pv-check"><input type="checkbox" ${PV.agrupar ? 'checked' : ''} onchange="pvFiltro('agrupar',this.checked)"> Agrupar por categoría</label>
+    </div>
+    <div id="pv-cuerpo">${pvCuerpo()}</div></div>`;
+}
+function pvExcel() {
+  const d = R.pv, locs = ST.ini.sucursales.filter(s => d.filas.some(f => f.por_local && f.por_local[s.id] != null));
+  const filas = pvLista().sort(PV_ORDEN[PV.orden]).map(f => [f.categoria, f.codigo || '', f.descripcion, f.clase === 'original' ? 'Original' : f.clase === 'generico' ? 'Genérico' : '',
+    f.marca || '', f.modelo || '', f.unidades, Math.round(f.importe), +f.unidades > 0 ? Math.round(f.importe / f.unidades) : '', f.ventas, ...locs.map(s => (f.por_local || {})[s.id] || 0)]);
+  const enc = ['Categoría', 'Código', 'Producto', 'Tipo', 'Marca', 'Modelo', 'Unidades', 'Importe', 'Precio promedio', 'Ventas', ...locs.map(s => 'Unidades ' + s.nombre)];
+  descargar(`productos_vendidos_${d.desde}_${d.hasta}${PV.clase === 'original' ? '_originales' : ''}.csv`, '﻿' + [enc, ...filas].map(f => f.map(celdaCsv).join(';')).join('\r\n'), 'text/csv');
+}
+
 // Cambio contra el período anterior, corto (para tablas)
 const varCorta = (ahora, antes) => { ahora = +ahora; antes = +antes; if (!antes) return '<span class="suave">—</span>';
   const p = (ahora - antes) / Math.abs(antes) * 100;
@@ -5639,7 +5748,7 @@ function colVend(k) {
 }
 function verSeccion(k) {
   R.ocultas = R.ocultas.includes(k) ? R.ocultas.filter(x => x !== k) : [...R.ocultas, k];
-  if (k === 'alivios' && !R.ocultas.includes(k)) { guardar('rep-ocultas', R.ocultas); return render(); }   // v105: «Queda en la caja del local» se pide al verla
+  if ((k === 'alivios' || k === 'vendidos') && !R.ocultas.includes(k)) { guardar('rep-ocultas', R.ocultas); return render(); }   // v120: «Productos vendidos» también se pide al verla   // v105: «Queda en la caja del local» se pide al verla
   guardar('rep-ocultas', R.ocultas);
   document.querySelectorAll(`[data-sec="${k}"]`).forEach(el => { el.hidden = R.ocultas.includes(k); });
   document.querySelectorAll(`[data-chip="${k}"]`).forEach(el => el.classList.toggle('activa', !R.ocultas.includes(k)));
@@ -5757,7 +5866,7 @@ async function vReportes() {
   const sid = sucFiltro();
   const args = { ...U(), p_desde: F.desde, p_hasta: F.hasta, p_suc: sid };
   if (R.zTop !== F.suc) { R.zTop = F.suc; R.zSuc = null; R.aSuc = null; }        // al cambiar la sucursal de arriba, «Cierres Z» la sigue
-  const [r, x, zs, rub, pv, pa, al, prot, enCaja, rkEf] = await Promise.all([rpc('tp_reportes', args), rpc('tp_reportes_extra', args).catch(e => ({ falta: e.message })),
+  const [r, x, zs, rub, pv, pa, al, prot, enCaja, rkEf, pvd] = await Promise.all([rpc('tp_reportes', args), rpc('tp_reportes_extra', args).catch(e => ({ falta: e.message })),
     rpc('tp_reporte_z', { ...args, p_suc: zSucDe(sid) }).catch(() => null),           // null: falta el SQL 050
     rpc('tp_reporte_rubros', args).catch(() => null),                                   // null: falta el SQL 055
     rpc('tp_proy_vendedores', { ...U(), p_hasta: F.hasta, p_suc: sid }).catch(() => null),   // v82: null = falta el SQL 062
@@ -5765,7 +5874,9 @@ async function vReportes() {
     rpc('tp_reporte_alivios', { ...args, p_suc: aSucDe(sid) }).catch(() => null),
     rpc('tp_reporte_protectores', args).catch(() => null),
     cajasAhora(aSucDe(sid)),
-    R.ocultas.includes('alivios') ? null : rpc('tp_reporte_efectivo_vendedores', { ...args, p_suc: aSucDe(sid) }).catch(() => null)]);   // v106: null = falta el SQL 071   // v101: null = falta el SQL 069 (queda la tabla de antes)   // v92: null = falta el SQL 067   // v84: null = falta el SQL 063
+    R.ocultas.includes('alivios') ? null : rpc('tp_reporte_efectivo_vendedores', { ...args, p_suc: aSucDe(sid) }).catch(() => null),
+    R.ocultas.includes('vendidos') ? null : rpc('tp_productos_vendidos', { ...args, p_vend: PV.vend ? +PV.vend : null, p_medios: PV.medio ? [PV.medio] : null })
+      .catch(e => ({ falta: e.message }))]);   // v120: falta = falta el SQL 080   // v106: null = falta el SQL 071   // v101: null = falta el SQL 069 (queda la tabla de antes)   // v92: null = falta el SQL 067   // v84: null = falta el SQL 063
   R.zs = zs || [];
   const hayExtra = x && !x.falta;
   const mes = MESES[+F.hasta.slice(5, 7)];
@@ -6012,6 +6123,7 @@ async function vReportes() {
         || '<tr><td colspan="5" class="suave">Sin ventas en el mes.</td></tr>'}
     </table>`}</div>`)}
   ${sec('ayer', panelProyAyer(pa, sid))}
+  ${sec('vendidos', R.ocultas.includes('vendidos') ? '<div></div>' : panelVendidos(pvd, sid))}
   ${sec('categorias', `<div class="panel tabla-scroll"><h2>Categorías</h2>${hayExtra ? categorias : falta}</div>`)}
   ${sec('productos', `<div class="panel tabla-scroll"><h2>Top 10 productos (unidades)</h2>
     <table><tr><th>#</th><th>Producto</th><th class="n">Unidades</th><th class="n">Importe</th><th>Vendedores (unidades)</th></tr>
