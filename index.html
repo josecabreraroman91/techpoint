@@ -1484,6 +1484,69 @@ html[data-navidad="si"] .asis-globo .asis-cat + h3 { margin-top: 8px; }
 
 /* v133: Reportes básico (vendedores y cuentas de local) */
 #rb-vendedores table td, #rb-vendedores table th { padding-left: 6px; padding-right: 6px; }
+/* v145 (pedido del dueño 29/12/2026): datos para la factura A o B al vender, «Facturas para hacer» en Administración y otra vez Clientes */
+.fac-datos { margin: 0 0 12px; padding: 10px 12px 12px; border: 1px solid rgba(124, 138, 255, .4); border-radius: 14px; background: rgba(124, 138, 255, .06); }
+.fac-datos[hidden] { display: none; }
+.fac-datos .fd-letra { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fac-datos .medios.fac { margin: 0; }
+.fac-datos .medios.falta::after { display: none; }
+.fd-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin-top: 10px; }
+.fd-campos[hidden], .fd-campos label[hidden] { display: none; }
+.fd-campos label, .cli-venta label { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; margin: 0; }
+.fd-campos input, .fd-campos select, .cli-venta input { width: 100%; min-width: 0; }
+.fd-tipo { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; } .fd-tipo[hidden] { display: none; }
+.fd-tipo .medios { margin: 0; grid-template-columns: repeat(2, 1fr); } .fd-tipo .medios label { display: block; padding: 7px 4px; min-height: 0; font-size: 13px; }
+.fd-campos .ancho { grid-column: 1 / -1; }
+.fd-campos small, .fd-campos p { margin: 0; font-size: 12px; }
+.fd-campos .falta { border-color: var(--mal); }
+.cli-venta { margin: 0 0 10px; }
+.cli-venta[hidden] { display: none; }
+.cli-venta summary { cursor: pointer; font-size: 14px; }
+.cli-venta .fd-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin-top: 8px; }
+.cli-venta p { margin: 4px 0 0; font-size: 12px; }
+.aviso-firme.fac-cartel { max-width: 480px; max-height: calc(100vh - 32px); overflow: auto; background: rgba(24, 22, 44, .98); border-color: rgba(124, 138, 255, .5); box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.aviso-firme.fac-cartel h2 { color: inherit; }
+.fac-cartel .medios { margin-bottom: 12px; }
+.fac-cartel .fila button { width: auto; flex: 1; font-size: 15px; margin: 0; }
+html[data-tema="claro"] .aviso-firme.fac-cartel { background: rgba(255, 255, 255, .98); }
+html[data-tema="claro"] .aviso-firme.fac-cartel h2 { color: inherit; }
+.globo-n { display: inline-block; min-width: 18px; margin-left: 5px; padding: 0 5px; border-radius: 999px; background: linear-gradient(135deg, var(--rosa), #9a3df0); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; vertical-align: 1px; }
+.globo-n.atrasadas { background: #d42b37; }
+.globo-n[hidden] { display: none; }
+.fh-it { padding: 10px 12px; margin-top: 8px; border: 1px solid var(--borde); border-radius: 14px; }
+.fh-it.atrasada { border-color: rgba(212, 43, 55, .75); background: rgba(212, 43, 55, .08); }
+.fh-cab { display: flex; align-items: baseline; gap: 8px; }
+.fh-cab b { min-width: 0; overflow-wrap: anywhere; } .fh-cab b:not(.fh-monto) { flex: 1; } .fh-cab .fh-monto { flex: none; }
+.fh-acc a.boton { display: inline-flex; align-items: center; }
+.fh-cab .fh-monto { margin-left: auto; white-space: nowrap; font-size: 17px; }
+.fh-it p { margin: 3px 0 0; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.fh-acc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fh-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 10px; }
+.fh-form label { display: flex; flex-direction: column; gap: 3px; margin: 0; font-size: 12px; }
+.fh-form [name=numero] { width: 170px; }
+.fh-form .fh-env { flex-direction: row; align-items: center; gap: 6px; min-height: 40px; font-size: 13px; }
+.fh-arts { flex: 1 1 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 12px; }
+.fh-arts table { width: 100%; } .fh-arts th, .fh-arts td { padding: 5px 6px; font-size: 13.5px; } .fh-arts td:first-child { overflow-wrap: anywhere; } .fh-arts td.n { white-space: nowrap; }
+.fh-arts tr.total td { font-size: 15px; } .fh-arts p { font-size: 12.5px; text-align: right; }
+.fh-tarde { color: #ff7b84; font-weight: 600; white-space: nowrap; }
+html[data-tema="claro"] .fh-tarde { color: #c62832; }
+.fp-pasos { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 8px; }
+.fp-paso { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; opacity: .55; }
+.fp-paso i { display: grid; place-items: center; width: 17px; height: 17px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 11px; font-style: normal; }
+.fp-paso.si { opacity: 1; font-weight: 600; } .fp-paso.si i { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+.fp-paso small { font-weight: 400; opacity: .75; }
+#ir-facturas { vertical-align: middle; font-size: 13px; }
+#fh-hechas summary { cursor: pointer; margin-top: 12px; }
+@media (max-width: 700px) {
+  .fh-it { padding: 9px 10px; } .fh-arts { padding: 6px; } .fh-arts th, .fh-arts td { padding: 4px; font-size: 12.5px; }
+  .fh-acc { gap: 5px; } .fh-acc .chico { flex: 1 1 auto; justify-content: center; text-align: center; padding: 5px 8px; font-size: 12.5px; }
+  .fh-largo { display: none; }
+  .fh-it.nota .fh-cab { flex-wrap: wrap; } .fh-it.nota .fh-cab > b:not(.fh-monto) { order: 3; flex-basis: 100%; }
+  .fac-datos { padding: 8px 10px 10px; } .fd-campos { gap: 6px 8px; margin-top: 8px; }
+  .fd-campos label, .fd-tipo, .cli-venta label { font-size: 12px; gap: 2px; }
+  .fd-campos input, .fd-campos select, .cli-venta input { min-height: 0; height: 37px; padding-top: 4px; padding-bottom: 4px; }
+  .fh-form label { flex: 1 1 120px; } .fh-form [name=numero] { width: 100%; } .fh-form button { flex: 1 1 100%; }
+}
 </style>
 </head>
 <body>
@@ -1500,7 +1563,7 @@ html[data-navidad="si"] .asis-globo .asis-cat + h3 { margin-top: 8px; }
    Todo lo que mueve plata o stock lo hace la base (todo o nada).
    Por ahora sin pantalla de login: se elige "con qué usuario entrar" arriba a la derecha.
    ===================================================================== */
-const VERSION = 'v144';
+const VERSION = 'v145';
 // Base propia del dueño (Supabase, organización TechPoint) desde el 24/10/2026. Antes: orbe-clientes de José.
 const NUBE = { url: 'https://ihmnfcmkvckhueowkzet.supabase.co', key: 'sb_publishable_fltCybLk39k92dPRant28A_FT8pGJRL' };
 const MEDIOS = ['Efectivo', 'Débito', 'Crédito', 'Transferencia', 'Mercado Pago'];
@@ -2652,7 +2715,7 @@ const RUTAS = {
   ventas: { t: 'Ventas', f: vVentas }, ticket: { t: 'Ticket', f: vTicket }, devolucion: { t: 'Cambio o devolución', f: vDevolucion },
   detallar: { t: 'Detallar venta', f: vDetallar }, abrir: { t: 'Abrir caja', f: vAbrirCaja },
   cajaanterior: { t: 'Caja anterior', f: vCajaAnterior, rol: 'encargado' },
-  modificar: { t: 'Modificar venta', f: vModificar, rol: 'encargado' },
+  modificar: { t: 'Modificar venta', f: vModificar, rol: 'encargado' }, facturas: { t: 'Facturas pedidas', f: vFacturasPedidas },   // v145 (SQL 092)
   clientes: { t: 'Clientes', f: vClientes }, cliente: { t: 'Cliente', f: vCliente },
   productos: { t: 'Productos', f: vProductos, rol: 'encargado' }, producto: { t: 'Producto', f: vProducto, rol: 'encargado' },
   reportes: { t: 'Reportes', f: a => es('encargado') ? vReportes(a) : vReporteBasico() },   // v133 (SQL 086): vendedores y cuentas de local, el básico
@@ -2673,10 +2736,10 @@ function pintarBarra(ruta) {
   $('barra').innerHTML = `
     <a class="marca" href="#inicio" aria-label="TechPoint ventas"><i class="guion"></i>techpoint<i class="punto"></i><span>ventas</span></a>
     <nav>
-      ${link('vender', 'Vender')}${link('caja', 'Caja', ['cajaanterior'])}${link('ventas', 'Ventas', ['ticket', 'devolucion', 'detallar', 'modificar'])}
+      ${link('vender', 'Vender')}${link('caja', 'Caja', ['cajaanterior'])}${link('ventas', 'Ventas', ['ticket', 'devolucion', 'detallar', 'modificar', 'facturas'])}${link('clientes', 'Clientes', ['cliente'])}
       ${es('encargado') ? link('productos', 'Productos', ['producto']) + link('reportes', 'Reportes', ['ia']) : link('reportes', 'Reportes')}
       ${es('encargado') && !es('supervisor') ? link('vendedores', 'Vendedores') : ''}
-      ${es('supervisor') ? link('administracion', 'Administración') + link('compras', 'Compras') : ''}
+      ${es('supervisor') ? link('administracion', 'Administración' + globoFacturas()) + link('compras', 'Compras') : ''}
       ${es('dueno') ? link('historial', 'Historial') : ''}${es('supervisor') ? link('config', 'Config') : ''}
     </nav>
     <div class="sesion">
@@ -2712,7 +2775,7 @@ async function render() {
   const [ruta, arg] = (location.hash.slice(1) || 'inicio').split('/');
   const r = RUTAS[ruta] || RUTAS.inicio;
   contarNumeros.gen = (contarNumeros.gen || 0) + 1;                         // v88: al cambiar de pantalla se cortan los números que estaban contando
-  pintarBarra(ruta);
+  pintarBarra(ruta); contarFacturas();
   asisSync();                                                               // v53: la mascota (sólo en la computadora)
   if (!usuario()) { document.title = `Entrar · TechPoint ${VERSION}`; $('app').innerHTML = vEntrar(); return; }
   if (debeCambiar() && ruta !== 'clave') return ir('#clave');               // primero, una clave propia (salvo vendedores)
@@ -2779,7 +2842,7 @@ const despues = f => { window.__despues = f; };
 const RUTAS_TARJETAS = /^#(reportes|compras|historial|config|asistente|inicio|administracion|vendedores)/;   // v41: también Historial y Config; v53: Asistente e Inicio (mensajes en vivo); v77: Administración
 function marcarTarjetas() {
   if (!RUTAS_TARJETAS.test(location.hash || '#inicio')) return;
-  for (const t of document.querySelectorAll('#app table:not([data-tarj])')) {
+  for (const t of document.querySelectorAll('#app table:not([data-tarj]):not(.tabla-arts)')) {
     t.dataset.tarj = '1';
     if (/\btabla-|\bcarrito\b/.test(t.className)) continue;          // las que ya tienen su propio diseño de tarjeta
     const cab = [...t.rows].filter(r => r.cells.length && [...r.cells].every(c => c.tagName === 'TH'));
@@ -2958,7 +3021,7 @@ function pintar(r, html, aviso) {
 // Las pantallas de consulta se vuelven a pedir cada 30 s (y al volver a la pestaña), así se ve lo que vende otro local.
 // Sólo se repinta si algo cambió y nunca mientras alguien está escribiendo o eligiendo algo en la pantalla.
 // No renueva la sesión (eso lo hace tp_ping al usar la pantalla), así que una PC olvidada igual vence a las 12 h.
-const SE_ACTUALIZAN = ['inicio', 'ventas', 'caja', 'reportes', 'administracion', 'historial', 'compras'];   // ninguna usa despues() (en compras, salvo cargar y config)
+const SE_ACTUALIZAN = ['inicio', 'ventas', 'facturas', 'caja', 'reportes', 'administracion', 'historial', 'compras'];   // ninguna usa despues() (en compras, salvo cargar y config)
 const CADA = 30 * 1000;
 function editando() {
   const app = $('app'), a = document.activeElement;
@@ -3002,12 +3065,13 @@ async function vAdministracion() {
   F.desde = F.desde && (F.elegido || F.desde !== hoy()) ? F.desde : inicioMes(); F.hasta = F.hasta || hoy();
   if (F.suc === '' && global() && ST.suc) F.suc = String(ST.suc);
   const sid = sucFiltro();
-  let a, wt, pv, al;
-  try { [a, wt, pv, al] = await Promise.all([rpc('tp_administracion', { ...U(), p_desde: F.desde, p_hasta: F.hasta, p_suc: sid }),
+  let a, wt, pv, al, fh;
+  try { [a, wt, pv, al, fh] = await Promise.all([rpc('tp_administracion', { ...U(), p_desde: F.desde, p_hasta: F.hasta, p_suc: sid }),
     // v80: null = falta el SQL 061. v122: se piden todas las cargadas (un renglón por día, son pocas) para ver también los meses anteriores
     rpc('tp_ventas_web', { ...U(), p_desde: '2000-01-01', p_hasta: hoy() }).catch(() => null),
     rpc('tp_proy_vendedores', { ...U(), p_hasta: F.hasta, p_suc: sid }).catch(() => null),
-    rpc('tp_reporte_alivios', { ...U(), p_desde: F.desde, p_hasta: F.hasta, p_suc: sid }).catch(() => null)]); }   // v144: las devoluciones en efectivo, una por una (null = más de 400 días). v82: proy. null = falta el SQL 062
+    rpc('tp_reporte_alivios', { ...U(), p_desde: F.desde, p_hasta: F.hasta, p_suc: sid }).catch(() => null),
+    rpc('tp_facturas_para_hacer', U()).catch(() => null)]); }   // v145: null = falta el SQL 092. v144: las devoluciones en efectivo, una por una (null = más de 400 días). v82: proy. null = falta el SQL 062
   catch (e) { if (!/tp_administracion/.test(e.message)) throw e;
     return `<h1>Administración</h1><p class="aviso">Esta pantalla necesita el SQL <b>053</b> corrido en Supabase.</p>`; }
   const w = wt && webDe(wt.lista, F.desde, F.hasta);                       // v122: las del período de arriba (el cuadro «Ventas web»)
@@ -3068,6 +3132,7 @@ async function vAdministracion() {
     <p class="suave">Comisión 1 % y 2 %: sobre lo vendido en el mes hasta hoy. "% del local": su parte en la proyección de su local.</p></div>`}`;
   const difTxt = dif === 0 ? 'Posnet y cierres Z dan igual.' : dif > 0 ? `Por posnet se cobró ${fmt(dif)} más de lo que suman los Z.` : `Los Z suman ${fmt(-dif)} más de lo cobrado por posnet.`;
   return `<h1>Administración</h1>
+  ${fh ? panelPorHacer(fh) : ''}
   ${cuadroAtajos('atajos-administracion', 'adm-atajos')}
   ${filtroPeriodo(true, `<button type="button" class="sec" onclick="print()">Imprimir</button>`).replace('class="panel fila no-imprimir ', 'class="panel fila no-imprimir adm-filtro ')}
   <p class="suave">Del ${ddmm(F.desde)}/${F.desde.slice(0, 4)} al ${ddmm(F.hasta)}/${F.hasta.slice(0, 4)} · ${sid ? esc(sucNombre(sid)) : 'todas las sucursales'}</p>
@@ -3183,6 +3248,109 @@ function panelWeb(wt) {
       ${porMes.map(x => `<tr${VW.mes === x.m ? ' class="vw-elegido"' : ''}><td style="white-space:nowrap">${nombreMes(x.m)}</td><td class="n">${x.dias}</td><td class="n"><b>${fmt(x.total)}</b></td>
         <td class="n no-imprimir">${VW.mes === x.m ? '<span class="suave">a la vista</span>' : `<button type="button" class="sec chico" onclick="verMesWeb('${x.m}')">Ver días</button>`}</td></tr>`).join('')}
     </table></div></div>`;
+}
+
+// Facturas para hacer (v145, SQL 092, pedido del dueño 29/12/2026): las que pidieron los clientes al vender, de cualquier fecha y de todos
+// los locales (no miran el filtro de abajo, para que no se escape ninguna). Se tildan con el número y se cargan solas en «Facturas emitidas».
+// Si la venta facturada se anula, se devuelve o cambia de monto, aparece la nota de crédito (o la diferencia a facturar).
+const plural = (n, uno, varios) => `${n} ${+n === 1 ? uno : varios}`;
+const FH = { abierta: null, todas: false, n: 0, atrasadas: 0, contado: 0 };
+const globoFacturas = () => `<span class="globo-n ${FH.atrasadas ? 'atrasadas' : ''}" id="globo-fact" ${FH.n ? '' : 'hidden'} title="Facturas para hacer o enviar">${FH.n}</span>`;
+function pintarGlobo() { const g = $('globo-fact'); if (g) g.outerHTML = globoFacturas(); }
+async function contarFacturas() {
+  if (!usuario() || !es('supervisor') || ST.sinRed || Date.now() - FH.contado < 60 * 1000) return;
+  FH.contado = Date.now();
+  try { const r = await rpc('tp_facturas_pendientes', U()); FH.n = r.n; FH.atrasadas = r.atrasadas; pintarGlobo(); } catch (e) { /* falta el SQL 092 o no hay internet */ }
+}
+const nombreFH = x => (x.clase === 'nota' ? 'Nota de crédito ' : 'Factura ') + (x.letra || '');
+const docFH = x => `${x.documento && x.documento.length === 11 ? 'CUIT' : 'DNI'} ${cuitVisible(x.documento)}`;
+function mensajeFH(x, tipo, numero, importe) {
+  return `Hola${x.nombre ? ' ' + x.nombre : ''}, te enviamos tu ${tipoMin(tipo)}${numero ? ` Nº ${numero}` : ''} por ${fmt(importe)}, de tu compra en TechPoint${x.sucursal ? ' ' + x.sucursal : ''}. ¡Gracias!`;
+}
+function botonesEnvio(x, tipo, numero, importe) {
+  const m = mensajeFH(x, tipo, numero, importe);
+  return `${x.telefono ? `<a class="boton sec chico" href="${esc(waLink(x.telefono, m))}" target="_blank" rel="noopener" title="${esc(telVisible(x.telefono))}: el mensaje va escrito, adjuntá el PDF">WhatsApp</a>` : ''}
+    ${x.mail ? `<a class="boton sec chico" href="${esc(`mailto:${encodeURIComponent(x.mail)}?subject=${encodeURIComponent(`TechPoint · ${tipo}${numero ? ' ' + numero : ''}`)}&body=${encodeURIComponent(m)}`)}" title="${esc(x.mail)}: el mensaje va escrito, adjuntá el PDF">Mail</a>` : ''}`;
+}
+function copiarFH(id, boton) {
+  const x = FH.lista.find(f => f.venta === id), neto = Math.round(x.importe / 1.21 * 100) / 100;
+  const txt = [nombreFH(x), `${x.documento.length === 11 ? 'CUIT' : 'DNI'}: ${x.documento}`, `${x.letra === 'A' ? 'Razón social' : 'Nombre'}: ${x.nombre}`, x.condicion_iva && `Condición de IVA: ${x.condicion_iva}`,
+    x.telefono && `Teléfono: ${x.telefono}`, x.mail && `Mail: ${x.mail}`, `Total: ${plata2(x.importe)} (sin IVA ${plata2(neto)} + IVA 21 % ${plata2(x.importe - neto)})`,
+    x.hechas && `De la ${x.hechas}`, `Venta #${x.venta} · ${x.sucursal} · ${fc(x.fecha)} · ${x.medio_pago}`, x.items.length && 'Artículos:', ...x.items.map(i => `${i.cantidad} x ${i.descripcion} · ${plata2(i.precio)} c/u · ${plata2(i.importe)}`)].filter(Boolean).join('\n');
+  navigator.clipboard.writeText(txt).then(() => { boton.textContent = 'Copiado ✓'; setTimeout(() => { boton.innerHTML = 'Copiar<span class="fh-largo"> datos</span>'; }, 2000); }, () => alert(txt));
+}
+const plata2 = n => '$ ' + (+n).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// v145 («que administración, cuando abra para hacer la factura, pueda ver los artículos y el monto de cada artículo y también el total»)
+function articulosFH(x) {
+  const suma = x.items.reduce((s, i) => s + +i.importe, 0), dif = Math.abs(suma - x.importe) >= 1;
+  return `<div class="fh-arts"><table class="tabla-arts"><tr><th>Artículo</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th></tr>
+      ${x.items.map(i => `<tr><td>${esc(i.descripcion)}</td><td class="n">${i.cantidad}</td><td class="n">${fmt(i.precio)}</td><td class="n">${fmt(i.importe)}</td></tr>`).join('')
+        || `<tr><td colspan="4" class="suave">${x.sin_detalle ? 'Venta rápida: todavía no cargaron los productos.' : 'Sin artículos.'}</td></tr>`}
+      ${x.items.length && dif ? `<tr><td colspan="3" class="suave">Suma de los artículos</td><td class="n">${fmt(suma)}</td></tr>` : ''}
+      <tr class="total"><td colspan="3"><b>Total ${x.clase === 'nota' ? 'de la nota de crédito' : 'de la factura'}</b></td><td class="n"><b>${fmt(x.importe)}</b></td></tr></table>
+    ${x.items.length && dif ? '<p class="suave">El total es sólo la diferencia con lo que ya está facturado.</p>' : ''}<p class="suave fh-iva">${ivaFH(x.importe, 21)}</p></div>`;
+}
+const ivaFH = (total, a) => { const neto = Math.round(total / (1 + a / 100) * 100) / 100; return a ? `Sin IVA ${plata2(neto)} + IVA ${ivaTxt(a)} ${plata2(total - neto)}` : 'Exento: sin IVA.'; };
+function abrirFH(id) {
+  FH.abierta = FH.abierta === id ? null : id;
+  document.querySelectorAll('.fh-form').forEach(f => { f.hidden = +f.dataset.venta !== FH.abierta; });
+  const f = document.querySelector(`.fh-form[data-venta="${FH.abierta}"]`); if (f) f.numero.focus();
+}
+async function hechaFH(f) {
+  const id = +f.dataset.venta, x = FH.lista.find(y => y.venta === id), est = f.querySelector('.fh-est'), b = f.querySelector('button');
+  if (!f.numero.value.trim()) { est.innerHTML = '<span class="mal">Escribí el número.</span>'; f.numero.focus(); return; }
+  b.disabled = true;
+  try {
+    const r = await rpc('tp_factura_hecha', { ...U(), p_venta: id, p_numero: f.numero.value, p_fecha: f.fecha.value, p_alicuota: +f.alicuota.value, p_importe: x.importe });
+    if (f.enviada.checked) await rpc('tp_factura_enviada', { ...U(), p_id: r.id, p_enviada: true });
+    avisar(`La ${tipoMin(r.tipo)} Nº ${r.numero} quedó hecha${f.enviada.checked ? ' y enviada' : ': falta enviarla'}. Ya está en «Facturas emitidas».`);
+    FH.abierta = null; FH.contado = 0; f.reset(); render();
+  } catch (e) { est.innerHTML = `<span class="mal">${esc(e.message)}</span>`; b.disabled = false; }
+}
+async function enviadaFH(id, si, boton) {
+  const x = FH.hechas.find(f => f.id === id); boton.disabled = true;
+  try { await rpc('tp_factura_enviada', { ...U(), p_id: id, p_enviada: si }); avisar(si ? `${x.tipo} Nº ${x.numero}: hecha y enviada.` : `${x.tipo} Nº ${x.numero}: vuelve a «Falta enviar».`); }
+  catch (e) { avisar(e.message, true); }
+  FH.contado = 0; render();
+}
+async function deshacerFH(id) {
+  const x = FH.hechas.find(f => f.id === id);
+  if (!x || !confirm(`¿Sacar la tilde de la ${tipoMin(x.tipo)} Nº ${x.numero} (venta #${x.venta})?\n\nVuelve a «Facturas para hacer» y se borra de «Facturas emitidas».`)) return;
+  try { await rpc('tp_factura_emitida_borrar', { ...U(), p_id: id }); avisar(`La venta #${x.venta} volvió a «Facturas para hacer».`); } catch (e) { avisar(e.message, true); }
+  FH.contado = 0; render();
+}
+function panelPorHacer(d) {
+  const l = FH.lista = d.pendientes, h = hoy(); FH.hechas = d.hechas;
+  const tarde = l.filter(x => x.dias > 2).length, MAX = 8, ver = FH.todas ? l : l.slice(0, MAX);
+  const enviar = d.hechas.filter(x => !x.enviada_en), listas = d.hechas.filter(x => x.enviada_en).sort((a, b) => a.enviada_en < b.enviada_en ? 1 : -1), n = l.length + enviar.length;
+  if (FH.n !== n || FH.atrasadas !== tarde) { FH.n = n; FH.atrasadas = tarde; pintarGlobo(); }
+  FH.contado = Date.now();
+  const hecha = x => `<div class="fh-it ${/^Nota/.test(x.tipo) ? 'nota' : ''}" data-hecha="${x.id}"><div class="fh-cab"><span class="etiqueta ${/^Nota/.test(x.tipo) ? 'sin-stock' : ''}">✓ ${esc(x.tipo)}</span><b>${esc(x.nombre || '')}</b><b class="fh-monto">${fmt(x.total)}</b></div>
+        <p class="suave">Nº ${esc(x.numero)} del ${ddmm(x.fecha)} · <a href="#ticket/${x.venta}">Venta #${x.venta}</a> · ${esc(x.sucursal)}</p>
+        <p class="suave">✓ Hecha: ${esc(x.hecha_por || '—')}, ${fc(x.hecha_en)}${x.enviada_en ? ` · <span class="ok">✓ Enviada: ${esc(x.enviada_por || '—')}, ${fc(x.enviada_en)}</span>` : ''}</p>
+        <div class="fh-acc">${x.enviada_en ? '' : `<button type="button" class="chico" onclick="enviadaFH(${x.id},true,this)">✓ Enviada</button>`}${botonesEnvio(x, x.tipo, x.numero, x.total)}
+          ${x.enviada_en ? `<button type="button" class="sec chico" onclick="enviadaFH(${x.id},false,this)">No se envió</button>` : `<button type="button" class="sec chico" onclick="deshacerFH(${x.id})">No está hecha</button>`}</div></div>`;
+  const hace = x => x.dias > 0 ? `hace ${plural(x.dias, 'día', 'días')}` : 'hoy';
+  return `<div class="panel no-imprimir" id="fh-panel"><h2>Facturas para hacer${l.length ? ` <span class="suave" style="font-size:15px;font-weight:500">${l.length}${tarde ? ` · <span class="fh-tarde">${plural(tarde, 'atrasada', 'atrasadas')}</span>` : ''}</span>` : ''}</h2>
+    <p class="suave" style="margin:0">${l.length ? 'De todos los locales y de cualquier fecha; primero las que más esperan.' : 'No hay ninguna pendiente. Aparecen acá cuando un cliente pide factura en Vender.'}</p>
+    ${ver.map(x => `<div class="fh-it ${x.dias > 2 ? 'atrasada' : ''} ${x.clase === 'nota' ? 'nota' : ''}" data-venta="${x.venta}">
+      <div class="fh-cab"><span class="etiqueta ${x.clase === 'nota' ? 'sin-stock' : 'azul'}">${x.letra ? nombreFH(x) : 'Factura'}</span><b>${esc(x.nombre || 'Faltan datos')}</b><b class="fh-monto">${fmt(x.importe)}</b></div>
+      ${x.letra ? `<p>${docFH(x)}${x.condicion_iva ? ` · ${esc(x.condicion_iva)}` : ''}${x.telefono ? ` · ${esc(telVisible(x.telefono))}` : ''}${x.mail ? ` · ${esc(x.mail)}` : ''}</p>` : '<p class="alerta">La venta pidió factura sin los datos del cliente.</p>'}
+      ${x.hechas ? `<p class="alerta">${esc(x.motivo[0].toUpperCase() + x.motivo.slice(1))}. Ya hecha: ${esc(x.hechas)}.</p>` : ''}
+      <p class="suave"><a href="#ticket/${x.venta}">Venta #${x.venta}</a> · ${esc(x.sucursal)} · ${fc(x.fecha)} · ${esc(x.medio_pago)} · <span class="${x.dias > 2 ? 'fh-tarde' : ''}">${hace(x)}</span></p>
+      <div class="fh-acc">${x.letra ? `<button type="button" class="chico" onclick="abrirFH(${x.venta})">Hacer ${x.clase === 'nota' ? 'nota de crédito' : 'factura'}</button>
+        <button type="button" class="sec chico" onclick="copiarFH(${x.venta},this)">Copiar<span class="fh-largo"> datos</span></button>` : ''}
+        ${!x.anulada && !x.hechas ? `<button type="button" class="${x.letra ? 'sec ' : ''}chico" onclick="editarFactura(${x.venta})">${x.letra ? 'Corregir' : 'Completar datos'}</button>` : ''}</div>
+      ${x.letra ? `<form class="fh-form" data-venta="${x.venta}" ${FH.abierta === x.venta ? '' : 'hidden'} onsubmit="event.preventDefault();hechaFH(this)">${articulosFH(x)}
+        <label>Nº de ${x.clase === 'nota' ? 'nota de crédito' : 'factura'}<input name="numero" maxlength="50" autocomplete="off" placeholder="0003-00001234"></label>
+        <label>Fecha<input type="date" name="fecha" value="${h}" max="${h}" required></label>
+        <label>IVA<select name="alicuota" onchange="this.form.querySelector('.fh-iva').textContent=ivaFH(${x.importe},+this.value)"><option value="21">21 %</option><option value="10.5">10,5 %</option><option value="0">Exento</option></select></label>
+        <label class="fh-env"><input type="checkbox" name="enviada"> Ya la envié</label>
+        <button>✓ Marcar hecha</button><span class="fh-est" style="flex-basis:100%"></span></form>` : ''}</div>`).join('')}
+    ${l.length > MAX ? `<p style="margin:10px 0 0"><button type="button" class="sec chico" onclick="FH.todas=!FH.todas;render()">${FH.todas ? 'Ver menos' : `Ver las ${l.length}`}</button></p>` : ''}
+    ${enviar.length ? `<div id="fh-enviar"><h3 style="margin:16px 0 0;font-size:15px">Hechas, falta enviar <span class="suave" style="font-weight:500">${enviar.length}</span></h3>${enviar.map(hecha).join('')}</div>` : ''}
+    ${listas.length ? `<details id="fh-hechas" ${FH.verHechas ? 'open' : ''} ontoggle="FH.verHechas=this.open"><summary>Hechas y enviadas <span class="suave">(${listas.length === 100 ? 'las últimas 100' : listas.length})</span></summary>${listas.map(hecha).join('')}</details>` : ''}
+  </div>`;
 }
 
 // Facturas y notas de crédito emitidas (v72, SQL 054): se cargan acá (supervisor o más) y suman en el cuadro «Facturas emitidas».
@@ -3546,9 +3714,14 @@ function cobroMedios() {
       <div class="fila" role="radiogroup" aria-label="¿Quiere factura?" style="align-items:center;gap:8px;margin:0 0 10px">
         <span style="flex:1">¿Quiere factura? <span class="suave">(opcional)</span></span>
         <div class="medios fac" style="grid-template-columns:repeat(2,72px);margin:0">
-          <label><input type="radio" name="factura" value="si">Sí</label><label><input type="radio" name="factura" value="no">No</label>
+          <label><input type="radio" name="factura" value="si" onchange="pintarFactura()">Sí</label><label><input type="radio" name="factura" value="no" onchange="pintarFactura()">No</label>
         </div>
       </div>
+      ${formFactura()}
+      <details class="cli-venta" id="cli-venta"><summary>Cliente <span class="suave">(opcional)</span></summary>
+        <div class="fd-dos"><label>Teléfono<input id="tel" type="tel" inputmode="tel" maxlength="25" placeholder="11 2345-6789" autocomplete="off" oninput="buscarClienteTel()"></label>
+          <label>Nombre<input id="cliente" maxlength="120" autocomplete="off"></label></div>
+        <div id="cliente-info"></div></details>
 `;
 }
 // Columna de productos (buscador + carrito), la misma en Vender, Detallar y caja anterior
@@ -3857,7 +4030,120 @@ async function avisoDifCaja() {
 }
 // ¿Quiere factura? (022): true = sí, false = no, null = no lo marcaron (no es obligatorio)
 function quiereFactura() { const f = document.querySelector('input[name=factura]:checked'); return f ? f.value === 'si' : null; }
-function borrarFactura() { document.querySelectorAll('input[name=factura]').forEach(i => { i.checked = false; }); }
+function borrarFactura() {
+  document.querySelectorAll('input[name=factura]').forEach(i => { i.checked = false; });
+  if ($('fac-datos')) { $('fac-datos').outerHTML = formFactura(); pintarFactura(); }
+  if ($('cli-venta')) { $('tel').value = $('cliente').value = ''; $('cliente-info').innerHTML = ''; $('cli-venta').open = false; }
+}
+// v145 (SQL 092): los datos para hacer la factura A o B. A: CUIT, razón social y condición de IVA (sin domicilio: lo sacó el dueño). B: DNI, nombre y apellido; o, a elección, CUIT y nombre o razón social.
+// En las dos, teléfono o mail (al menos uno). Con «Sí» marcado, sin los datos no se cobra. Con el CUIT / DNI de alguien que ya pidió
+// factura se completa solo. Las mismas reglas están en la base (techpoint.factura_revisar).
+const CONDICIONES_A = ['Responsable Inscripto', 'Monotributista'];
+const soloNum = s => String(s || '').replace(/\D/g, '');
+function cuitOk(s) {
+  const d = soloNum(s); if (d.length !== 11) return false;
+  const r = (11 - [5, 4, 3, 2, 7, 6, 5, 4, 3, 2].reduce((x, k, i) => x + k * +d[i], 0) % 11) % 11;
+  return r === +d[10];
+}
+const cuitVisible = d => !d ? '' : d.length === 11 ? `${d.slice(0, 2)}-${d.slice(2, 10)}-${d[10]}` : d.replace(/\B(?=(\d{3})+$)/g, '.');
+function telLimpio(s) {                                                     // igual que techpoint.tel
+  let d = soloNum(s);
+  if (d.startsWith('54') && d.length >= 12) d = d.slice(2);
+  if (d.startsWith('9') && d.length === 11) d = d.slice(1);
+  if (d.startsWith('0')) d = d.slice(1);
+  if (d.length === 12 && d.slice(2, 4) === '15') d = d.slice(0, 2) + d.slice(4);
+  if (d.length === 13 && d.slice(3, 5) === '15') d = d.slice(0, 3) + d.slice(5);
+  return d;
+}
+// d = los datos que ya tiene (al corregir); fija = la factura ya está hecha: no se cambia si es A o B ni el CUIT / DNI
+function formFactura(d, fija) {
+  d = d || {}; const A = d.letra === 'A', no = fija ? 'disabled' : '';
+  const v = x => `value="${esc(x || '')}" autocomplete="off" oninput="this.dataset.mano=1;this.classList.remove('falta')"`;
+  return `<div class="fac-datos" id="fac-datos" hidden oninput="sacarMal()">
+        <div class="fd-letra"><span>¿Factura A o B?</span>
+          <div class="medios fac" id="fd-letras" role="radiogroup" aria-label="Factura A o B" style="grid-template-columns:repeat(2,72px)">
+            ${['A', 'B'].map(l => `<label><input type="radio" name="letra" value="${l}" ${d.letra === l ? 'checked' : ''} ${no} onchange="pintarFactura(true)">${l}</label>`).join('')}</div></div>
+        <div class="fd-campos" id="fd-campos" ${d.letra ? '' : 'hidden'}>
+          <div class="fd-tipo" data-b ${A ? 'hidden' : ''}><span>Documento</span><div class="medios" id="fd-tipos" role="radiogroup" aria-label="DNI o CUIT">
+            ${['DNI', 'CUIT'].map(x => `<label><input type="radio" name="tipodoc" value="${x}" ${(x === 'CUIT') === ((d.documento || '').length === 11) ? 'checked' : ''} ${no} onchange="pintarFactura();$('fd-doc').value='';buscarClienteDoc();$('fd-doc').focus()">${x}</label>`).join('')}</div></div>
+          <label><span id="fd-doc-t">CUIT</span><input id="fd-doc" inputmode="numeric" maxlength="15" ${no} value="${esc(cuitVisible(d.documento))}" autocomplete="off" oninput="this.classList.remove('falta');buscarClienteDoc()"></label>
+          <label data-a ${A ? '' : 'hidden'}>Condición de IVA<select id="fd-cond" onchange="this.classList.remove('falta')"><option value="">Elegí…</option>${CONDICIONES_A.map(c => `<option value="${c}" ${d.condicion_iva === c ? 'selected' : ''}>${c.replace('Responsable', 'Resp.')}</option>`).join('')}</select></label>
+          <label class="ancho"><span id="fd-nom-t">${A ? 'Razón social' : 'Nombre y apellido'}</span><input id="fd-nom" maxlength="120" ${v(d.nombre)}></label>
+          <label>Teléfono<input id="fd-tel" type="tel" inputmode="tel" maxlength="25" placeholder="11 2345-6789" ${v(telVisible(d.telefono))}></label>
+          <label>Mail<input id="fd-mail" type="email" inputmode="email" maxlength="120" placeholder="nombre@mail.com" ${v(d.mail)}></label>
+          <p class="ancho suave" id="fd-info">Para mandarle la factura: teléfono o mail, al menos uno.</p>
+        </div></div>`;
+}
+const conDni = l => l === 'B' && (document.querySelector('input[name=tipodoc]:checked') || {}).value !== 'CUIT';   // la B arranca con DNI y se puede cambiar a CUIT
+function sacarMal() { const e = $('fc-estado') || $('estado'); if (e && e.querySelector('.mal')) e.innerHTML = ''; }   // al corregir, se va el cartel rojo
+function pintarFactura(enfocar) {
+  const caja = $('fac-datos'); if (!caja) return;
+  const si = quiereFactura() === true, l = (caja.querySelector('input[name=letra]:checked') || {}).value;
+  caja.hidden = !si; $('fd-campos').hidden = !l; $('fd-letras').classList.remove('falta');
+  caja.querySelectorAll('[data-a]').forEach(x => { x.hidden = l !== 'A'; });
+  caja.querySelectorAll('[data-b]').forEach(x => { x.hidden = l !== 'B'; });
+  const dni = conDni(l); $('fd-doc-t').textContent = dni ? 'Número de DNI' : 'CUIT'; $('fd-nom-t').textContent = l === 'A' ? 'Razón social' : dni ? 'Nombre y apellido' : 'Nombre o razón social';
+  if ($('cli-venta')) $('cli-venta').hidden = si;                            // el que pide factura ya queda como cliente
+  if (enfocar) sacarMal();
+  if (enfocar && l && !$('fd-doc').value) $('fd-doc').focus();
+}
+let docTimer = 0;
+function buscarClienteDoc() {
+  clearTimeout(docTimer);
+  docTimer = setTimeout(async () => {
+    const el = $('fd-doc'); if (!el || ST.sinRed) return;
+    const d = soloNum(el.value), info = $('fd-info'), campos = { 'fd-nom': 'nombre', 'fd-tel': 'telefono', 'fd-mail': 'mail' };
+    let c = null;
+    if (cuitOk(d) || d.length === 7 || d.length === 8) { try { c = await rpc('tp_factura_cliente', { ...U(), p_documento: d }); } catch (e) { return; } }
+    if (!$('fd-doc') || soloNum($('fd-doc').value) !== d) return;            // siguió escribiendo
+    for (const [id, k] of Object.entries(campos)) {                          // no pisa lo que escribió a mano; lo que se completó solo, sí
+      const x = $(id); if (x.dataset.mano && x.value.trim()) continue;
+      if (c || x.dataset.solo) { x.value = c ? (k === 'telefono' ? telVisible(c[k]) : c[k] || '') : ''; x.dataset.solo = c ? 1 : ''; x.classList.remove('falta'); }
+    }
+    if (c && CONDICIONES_A.includes(c.condicion_iva) && !$('fd-cond').value) $('fd-cond').value = c.condicion_iva;
+    info.innerHTML = c ? '<span class="ok">✓ Cliente conocido: revisá que los datos sigan igual.</span>' : 'Para mandarle la factura: teléfono o mail, al menos uno.';
+  }, 350);
+}
+// Los datos escritos; null = no quiere factura; false = falta algo (lo dice y lleva ahí)
+function datosFactura(donde = 'estado') {
+  if (quiereFactura() !== true || !$('fac-datos')) return null;
+  const mal = (txt, id) => { $(donde).innerHTML = `<span class="mal">${txt}</span>`; const el = $(id); el.classList.add('falta');
+    if (id === 'fd-letras') el.scrollIntoView({ block: 'center', behavior: 'smooth' }); else el.focus(); return false; };
+  const l = (document.querySelector('input[name=letra]:checked') || {}).value, v = id => $(id).value.trim().replace(/\s+/g, ' ');
+  if (!l) return mal('Elegí si es factura A o B.', 'fd-letras');
+  const doc = soloNum(v('fd-doc')), tel = telLimpio(v('fd-tel')), mail = v('fd-mail').toLowerCase();
+  const dni = conDni(l);
+  if (!doc) return mal(`Escribí el ${dni ? 'DNI' : 'CUIT'} para la factura ${l}.`, 'fd-doc');
+  if (dni ? !/^\d{7,8}$/.test(doc) : !cuitOk(doc)) return mal(dni ? 'Revisá el DNI: tiene que tener 7 u 8 números.' : 'Revisá el CUIT: hay un número mal (son 11).', 'fd-doc');
+  if (l === 'A' && !$('fd-cond').value) return mal('Elegí la condición de IVA.', 'fd-cond');
+  if (dni ? !/\S{2,}\s+\S{2,}/.test(v('fd-nom')) : v('fd-nom').length < 3) return mal(l === 'A' ? 'Escribí la razón social.' : dni ? 'Escribí el nombre y el apellido.' : 'Escribí el nombre o la razón social.', 'fd-nom');
+  if (!tel && !mail) return mal('Escribí el teléfono o el mail para mandarle la factura (al menos uno).', 'fd-tel');
+  if (tel && tel.length !== 10) return mal('Revisá el teléfono: con código de área, sin 0 ni 15 (10 números).', 'fd-tel');
+  if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(mail)) return mal('Revisá el mail.', 'fd-mail');
+  return { letra: l, documento: doc, nombre: v('fd-nom'), condicion_iva: l === 'A' ? $('fd-cond').value : null, telefono: tel || null, mail: mail || null };
+}
+// Cliente sin factura (opcional, vuelve en la v145): false = el teléfono está mal escrito
+function datosCliente() {
+  if (!$('cli-venta') || $('cli-venta').hidden) return {};
+  const t = $('tel').value.trim(), n = $('cliente').value.trim(), mal = (x, id) => { $('cli-venta').open = true; $('estado').innerHTML = `<span class="mal">${x}</span>`; $(id).focus(); return false; };
+  if (t && telLimpio(t).length !== 10) return mal('Revisá el teléfono del cliente: con código de área, sin 0 ni 15 (10 números).', 'tel');
+  if (n && !t) return mal('Escribí el teléfono del cliente (o borrá el nombre).', 'tel');
+  return t ? { telefono: telLimpio(t), cliente: n } : {};
+}
+let telTimer = 0;
+function buscarClienteTel() {
+  clearTimeout(telTimer);
+  telTimer = setTimeout(async () => {
+    const el = $('tel'); if (!el) return;
+    const d = telLimpio(el.value), info = $('cliente-info');
+    if (d.length !== 10 || ST.sinRed) { info.innerHTML = ''; return; }
+    let r; try { r = await rpc('tp_clientes_buscar', { ...U(), p_q: d }); } catch (e) { return; }
+    if (!$('tel') || telLimpio($('tel').value) !== d) return;
+    const c = r.find(x => x.telefono === d);
+    if (c && c.nombre && !$('cliente').value.trim()) $('cliente').value = c.nombre;
+    info.innerHTML = c ? `<p class="ok">✓ ${esc(c.nombre || 'Cliente conocido')} · ${plural(c.compras, 'compra', 'compras')} · <a href="#cliente/${c.id}" target="_blank">ver</a></p>` : '<p class="suave">Cliente nuevo: queda guardado con esta venta.</p>';
+  }, 350);
+}
 async function cobrar() {
   if (V.rapida) return cobrarRapida();
   if (!V.carrito.length) return;
@@ -3880,6 +4166,7 @@ async function cobrar() {
   if (esLocal() && !$('vendedor').value) { pedirVendedor('Elegí quién hace la venta.'); return; }
   if (V.anterior && !$('vendedor').value) { $('estado').innerHTML = '<span class="mal">Elegí quién hizo la venta.</span>'; $('vendedor').focus(); return; }
   if (faltaMedio()) return;
+  const fd = datosFactura(), cl = fd === false ? false : datosCliente(); if (fd === false || cl === false) return;
   if (!V.anterior && !ST.sinRed && debeJustificar()) await avisoDifCaja();     // v51: advertencia firme si viene cargando muchas diferencias de caja
   $('cobrar').disabled = true; $('estado').textContent = 'Guardando…';
   try {
@@ -3889,12 +4176,12 @@ async function cobrar() {
     const cobrados = V.carrito.slice();
     const datos = {
       items: cobrados.map(i => ({ ...i })), con_modelo: true, vendedor_id: $('vendedor').value || null,
-      observaciones: $('obs-caja') && !$('obs-caja').hidden ? $('obs').value.trim() : '', dif_caja_pide: hayDifCaja() && $('dc-pide') ? $('dc-pide').value : null, quiere_factura: quiereFactura(),
+      observaciones: $('obs-caja') && !$('obs-caja').hidden ? $('obs').value.trim() : '', dif_caja_pide: hayDifCaja() && $('dc-pide') ? $('dc-pide').value : null, quiere_factura: quiereFactura(), factura_datos: fd, ...cl,
       medio_pago: medioUnico(), pagos: V.pagos ? V.pagos.map(p => ({ medio: p.medio, monto: +p.monto || 0 })) : null };
     const d = V.anterior ? await rpc('tp_caja_anterior_venta', { ...U(), p_caja: V.anterior, p_datos: { ...datos, hora: $('ant-hora').value } })
       : await ventaSegura(suc, datos);                                       // v117: con su número; sin internet, queda en esta compu
     $('estado').innerHTML = d.guardada ? `<span class="ok">📡 Sin internet: venta guardada en esta compu (${fmt(d.total)}).</span> Se sube sola cuando vuelva internet.`
-      : `<span class="ok">Venta #${d.venta_id} registrada: ${fmt(d.total)}</span> · <a href="#ticket/${d.venta_id}">Ticket / enviar comprobante</a>`;
+      : `<span class="ok">Venta #${d.venta_id} registrada: ${fmt(d.total)}</span> · <a href="#ticket/${d.venta_id}">Ticket / enviar comprobante</a>${fd ? ' · <a href="#facturas">Ver cómo va la factura</a>' : ''}`;
     V.carrito = V.carrito.filter(i => !cobrados.includes(i)); $('obs').value = ''; borrarFactura(); desmarcarMedio();   // v128: queda lo agregado mientras se guardaba
     if (esLocal()) { desmarcarVendedor(); $('dc-pide').value = ''; $('dc-pide').classList.add('falta'); }      // en la próxima venta se vuelve a elegir
     if (V.pagos) dividir();
@@ -3909,10 +4196,11 @@ async function cobrarRapida() {
   if (!(monto > 0)) { $('estado').innerHTML = '<span class="mal">Escribí el monto que cobraste.</span>'; $('monto-rapido').focus(); return; }
   if (esLocal() && !$('vendedor').value) { pedirVendedor('Elegí quién hace la venta.'); return; }
   if (faltaMedio()) return;
+  const fd = datosFactura(), cl = fd === false ? false : datosCliente(); if (fd === false || cl === false) return;
   $('cobrar').disabled = true; $('estado').textContent = 'Guardando…';
   try {
     const d = await rpc('tp_venta_rapida', { ...U(), p_suc: sucActual(), p_datos: {
-      monto, vendedor_id: $('vendedor').value || null, quiere_factura: quiereFactura(),
+      monto, vendedor_id: $('vendedor').value || null, quiere_factura: quiereFactura(), factura_datos: fd, ...cl,
       medio_pago: medioUnico(), pagos: V.pagos ? V.pagos.map(p => ({ medio: p.medio, monto: +p.monto || 0 })) : null } });
     $('estado').innerHTML = `<span class="ok">Venta rápida #${d.venta_id} registrada: ${fmt(d.total)}.</span> Acordate de cargar los productos antes de cerrar la caja.`;
     $('monto-rapido').value = ''; borrarFactura(); desmarcarMedio();
@@ -4000,12 +4288,13 @@ async function vModificar(id) {
   V.carrito = d.items.map(i => ({ item_id: i.id, producto_id: i.producto_id, descripcion: i.descripcion, cantidad: i.es_credito ? -1 : i.cantidad, precio: +i.precio_unit,
     pide_modelo: false, es_credito: i.es_credito, dif_caja: i.codigo === COD_DIF_CAJA, dif_dev: i.codigo === COD_DIFERENCIA, ajuste: i.codigo === COD_AJUSTE, resta: i.codigo === COD_AJUSTE && +i.precio_unit < 0, libre: i.codigo === COD_DIF_CAJA || conPrecioLibre(i.codigo), sin_desc: i.codigo === COD_CHIP }));
   V.resultados = []; V.sel = 0; V.pagos = null; V.rapida = false; V.det = null; V.anterior = null;
-  V.mod = { id: v.id, antes: +v.total, cerrada: v.caja_cerrada || v.sin_caja, cierre: v.caja_cerrada ? v.caja_fecha.slice(8, 10) + '/' + v.caja_fecha.slice(5, 7) : null,
+  const fx = await rpc('tp_factura_datos', { ...U(), p_id: v.id }).catch(() => ({ emitidas: [] }));            // v145
+  V.mod = { fac: fx, facAntes: v.quiere_factura, id: v.id, antes: +v.total, cerrada: v.caja_cerrada || v.sin_caja, cierre: v.caja_cerrada ? v.caja_fecha.slice(8, 10) + '/' + v.caja_fecha.slice(5, 7) : null,
             pagos: (d.pagos.length ? d.pagos : [{ medio: v.medio_pago, monto: v.total }]).map(p => ({ medio: p.medio, monto: +p.monto })) };
-  despues(() => { activarBuscador(); pintarPagosMod(); pintarCarrito(); });
+  despues(() => { activarBuscador(); pintarPagosMod(); pintarCarrito(); pintarFactura(); });
   const lista = vendedoresDe(v.sucursal_id, true);
   if (v.vendedor_id && !lista.some(x => x.id === v.vendedor_id)) lista.unshift({ id: v.vendedor_id, nombre: d.vendedor || '(otro)' });
-  const fac = (val, txt, b) => `<label><input type="radio" name="factura" value="${val}" ${v.quiere_factura === b ? 'checked' : ''}>${txt}</label>`;
+  const fac = (val, txt, b) => `<label><input type="radio" name="factura" value="${val}" ${v.quiere_factura === b ? 'checked' : ''} onchange="pintarFactura()">${txt}</label>`;
   return `<h1>Modificar venta #${v.id} <span class="suave" style="font-size:16px">${esc(d.sucursal)} · ${fc(v.fecha)}</span></h1>
   ${v.caja_cerrada ? `<div class="aviso"><b>Esta venta es del cierre del ${v.caja_fecha.slice(8, 10)}/${v.caja_fecha.slice(5, 7)}, que ya está hecho.</b> Al guardar cambian los números de ese cierre (lo contado y el Z cargado quedan como están) y se reenvía por mail marcado CORREGIDO.</div>`
     : v.sin_caja ? '<div class="aviso">Esta venta se hizo sin caja abierta.</div>'
@@ -4033,6 +4322,8 @@ async function vModificar(id) {
         <span style="flex:1">¿Quiere factura?</span>
         <div class="medios fac" style="grid-template-columns:repeat(2,72px);margin:0">${fac('si', 'Sí', true)}${fac('no', 'No', false)}</div>
       </div>
+      ${fx.emitidas.length ? `<p class="suave" style="font-size:13px;margin:0 0 8px">Ya está hecha: ${esc(fx.emitidas.join(' · '))}. Si cambia el total, la diferencia aparece en Administración → Facturas para hacer.</p>` : ''}
+      ${formFactura(fx.datos, fx.emitidas.length > 0)}
       <label id="obs-caja" class="suave" style="display:flex;flex-direction:column;gap:4px;margin-top:8px" hidden><span id="obs-tit"></span>
         <textarea id="obs" rows="2" style="width:100%">${esc(v.observaciones || '')}</textarea></label>
       <label class="suave" style="display:flex;flex-direction:column;gap:4px;margin:8px 0 12px"><span>Motivo del cambio <b class="mal">(obligatorio)</b></span>
@@ -4084,6 +4375,7 @@ async function guardarMod() {
   const motivo = $('m-motivo').value.trim();
   if (motivo.length < 10) return mal('Explicá el motivo del cambio (mínimo 10 letras).', $('m-motivo'));
   const en_efectivo = pregunta ? plata.value === 'si' : null;
+  const fd = facturaCambiada(m.fac.datos, m.facAntes); if (fd === false) return;
   if (!confirm(`¿Guardar los cambios de la venta #${m.id}?\n\nTotal: ${fmt(m.antes)} → ${fmt(t)}` +
       (en_efectivo ? `\n${dif < 0 ? 'Sale' : 'Entra'} ${fmt(Math.abs(dif))} en efectivo de la caja de hoy.` : '') +
       (m.cierre ? `
@@ -4093,7 +4385,7 @@ Se corrige el cierre del ${m.cierre} y se reenvía por mail.` : ''))) return;
     const r = await rpc('tp_venta_modificar', { ...U(), p_id: m.id, p_datos: {
       items: V.carrito.map(i => i.item_id ? { item_id: i.item_id, cantidad: i.cantidad, precio: i.precio } : i),
       pagos: m.pagos.map(p => ({ medio: p.medio, monto: m.pagos.length > 1 ? +p.monto || 0 : null })),
-      motivo, diferencia_efectivo: en_efectivo, vendedor_id: +$('vendedor').value || null, quiere_factura: quiereFactura(),
+      motivo, diferencia_efectivo: en_efectivo, vendedor_id: +$('vendedor').value || null, quiere_factura: quiereFactura(), ...(fd ? { factura_datos: fd } : {}),
       ...($('obs-caja').hidden ? {} : { observaciones: $('obs').value }) } });
     const mail = r.caja_id ? (ST.ini.respaldo ? await enviarRespaldo(r.caja_id, r) : 'El respaldo por mail no está configurado (Config): este cierre no se reenvió.') : '';
     window.__correccion = r;
@@ -4290,7 +4582,7 @@ async function vVentas() {
   const sinDetalle = idsMedio ? validas.filter(v => v.sin_detalle).length : rv ? +rv.sin_detalle : validas.filter(v => v.sin_detalle).length;
   const cortada = idsMedio ? +mp.filas > validas.length : rv && +rv.filas > ventas.length;
   const CV = colsOcultables('ventas', { fecha: 'Fecha', suc: 'Sucursal', vend: 'Vendedor', det: 'Detalle', pago: 'Pago', total: 'Total' });   // v98
-  return `<h1>${es('encargado') ? 'Ventas' : 'Ventas del local'}</h1>
+  return `<h1>${es('encargado') ? 'Ventas' : 'Ventas del local'} <a class="boton sec chico no-imprimir" id="ir-facturas" href="#facturas">🧾 Facturas pedidas</a></h1>
     ${filtroPeriodo(true, es('encargado') ? `<button type="button" class="sec" onclick="exportarVentas(F.desde,F.hasta,sucFiltro())">Descargar Excel (CSV)</button>` : '',
       (conVendedor ? `<label>Vendedor<select name="vend" onchange="this.form.requestSubmit()"><option value="">Todos</option>
         ${vendedores.map(([id, n]) => `<option value="${id}" ${F.vend === id ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` : '')
@@ -4313,14 +4605,14 @@ async function vVentas() {
             onclick="elegirVendedor(${v.id},${v.sucursal_id},${v.vendedor_id || 'null'})">✎</button>` : ''}`)}
           ${!CV.ve('det') ? '' : `<td class="v-det">${v.tipo !== 'venta' ? `<span class="etiqueta rosa">${v.tipo === 'cambio' ? 'Cambio' : 'Devolución'} de #${v.venta_origen_id}</span> ` : ''}${esc(v.detalle || '')}
             ${v.sin_detalle && !v.anulada ? `<span class="etiqueta sin-stock">⚠ Venta rápida: falta detallar</span> <a class="boton chico" href="#detallar/${v.id}" onclick="recordarVuelta()">Detallar</a>` : ''}
-            <span id="fac-${v.id}">${v.quiere_factura ? '<span class="etiqueta azul">🧾 Pidió factura</span>' : v.quiere_factura === false && es('encargado') ? '<span class="suave">Sin factura</span>' : ''}${!v.anulada && v.tipo === 'venta' && es('encargado')
-              ? ` <button class="sec chico" title="Cambiar si lleva factura" aria-label="Cambiar si lleva factura" onclick="editarFactura(${v.id},${v.quiere_factura})">🧾 ✎</button>` : ''}</span>
+            <span id="fac-${v.id}">${v.factura_estado && ETIQ_FAC[v.factura_estado] ? ETIQ_FAC[v.factura_estado] : v.quiere_factura ? '<span class="etiqueta azul">🧾 Pidió factura</span>' : v.quiere_factura === false && es('encargado') ? '<span class="suave">Sin factura</span>' : ''}${!v.anulada && v.tipo === 'venta' && es('encargado')
+              ? ` <button class="sec chico" title="Factura: cambiar si lleva y los datos" aria-label="Factura: cambiar si lleva y los datos" onclick="editarFactura(${v.id})">🧾 ✎</button>` : ''}</span>
             ${v.credito ? `<br><span class="etiqueta sin-stock" title="${esc(v.observaciones || '')}">Dif. por devolución</span> <span class="suave">${esc(v.observaciones || '')}</span>` : ''}
             ${v.dif_caja ? `<br><span class="etiqueta sin-stock">Dif. de caja</span> <span class="suave">${v.dif_caja_pidio ? `Pidió ${esc(v.dif_caja_pidio)}` : ''}${v.dif_caja_pidio && v.observaciones ? ' · ' : ''}${esc(v.observaciones || '')}</span>` : ''}
             ${v.registrada_en ? `<br><span class="suave">${v.tipo === 'venta' ? 'Cargada' : 'Hecha'} el ${fc(v.registrada_en)}${v.hecha_por ? ` · ${esc(v.hecha_por)}` : ''}${v.tipo !== 'venta' && v.observaciones ? ` · ${esc(v.observaciones)}` : ''}</span>` : ''}
             ${v.observaciones && v.tipo === 'venta' && !v.credito && !v.dif_caja ? `<br><span class="comentario" title="Comentario de la venta">💬 ${esc(v.observaciones)}</span>` : ''}
             ${v.modificada_en ? `<br><span class="etiqueta azul">✎ Modificada</span> <span class="suave">${fc(v.modificada_en)}${v.modificada_por ? ` · ${esc(v.modificada_por)}` : ''} · ${esc(v.modificada_motivo || '')}</span>` : ''}
-            ${v.cliente_id ? `<br><a class="suave" href="#cliente/${v.cliente_id}">${esc(v.cliente || 'Cliente')} · ${esc(telVisible(v.telefono))}</a>` : v.cliente ? `<br><span class="suave">${esc(v.cliente)}</span>` : ''}</td>`}
+            ${v.cliente_id ? `<br><a class="suave" href="#cliente/${v.cliente_id}">${esc(v.cliente || 'Cliente')}${v.telefono ? ` · ${esc(telVisible(v.telefono))}` : ''}</a>` : v.cliente ? `<br><span class="suave">${esc(v.cliente)}</span>` : ''}</td>`}
           ${CV.td('pago', `id="pago-${v.id}" data-et="Pago"`, `${v.medio_pago === 'Mixto' ? v.pagos.map(p => `${esc(p.medio)} ${fmt(p.monto)}`).join('<br>') : esc(v.medio_pago)}
             ${!v.anulada && es('encargado') ? ` <button class="sec chico" title="Corregir el medio de pago" aria-label="Corregir el medio de pago" onclick="editarPagos(${v.id})">✎</button>` : ''}
             ${+v.descuento ? `<br><span class="suave">desc. ${fmt(v.descuento)}</span>` : ''}`)}
@@ -4364,19 +4656,70 @@ function miProyeccion(p) {
       Se actualiza con cada venta y no depende de las fechas elegidas arriba.</p></div>`;
 }
 
+// Facturas pedidas (v145, SQL 092, pedido del dueño 29/12/2026): cómo va cada factura (pedida → hecha → enviada), sólo para mirar.
+// La cuenta del local ve las de su local; el vendedor, las de los locales donde trabaja y las que pidió él. Sin CUIT / DNI ni contacto.
+const FP = { ver: '', q: '' };
+const FP_GRUPO = { faltan: 'hacer', hacer: 'hacer', nota: 'hacer', hecha: 'enviar', enviada: 'enviada' };
+async function vFacturasPedidas() {
+  let l; try { l = await rpc('tp_facturas_estado', { ...U(), p_suc: global() ? ST.suc || null : null }); }
+  catch (e) { if (!/tp_facturas_estado/.test(e.message)) throw e; return '<h1>Facturas pedidas</h1><p class="aviso">Falta actualizar el sistema: recargá la página.</p>'; }
+  const n = g => l.filter(x => FP_GRUPO[x.estado] === g).length, q = FP.q.toLowerCase();
+  const ver = l.filter(x => (!FP.ver || FP_GRUPO[x.estado] === FP.ver) && (!q || `${x.nombre || ''} #${x.venta} ${x.emitidas.map(e => e.numero).join(' ')}`.toLowerCase().includes(q)));
+  const paso = (t, si, cuando) => `<span class="fp-paso ${si ? 'si' : ''}"><i aria-hidden="true">${si ? '✓' : ''}</i>${t}${cuando ? ` <small>${fc(cuando)}</small>` : ''}</span>`;
+  const item = x => { const f = x.emitidas.filter(e => !/^Nota/.test(e.tipo)).slice(-1)[0], nc = x.emitidas.filter(e => /^Nota/.test(e.tipo));
+    return `<div class="fh-it" data-fp="${x.venta}"><div class="fh-cab"><span class="etiqueta azul">Factura ${x.letra || ''}</span><b>${esc(x.nombre || 'Sin datos del cliente')}</b><b class="fh-monto">${fmt(x.total)}</b></div>
+      <p class="suave">${x.ver ? `<a href="#ticket/${x.venta}">Venta #${x.venta}</a>` : `Venta #${x.venta}`} · ${esc(x.sucursal)} · ${esc(x.vendedor || '')}${x.mia ? ' (vos)' : ''}${f ? ` · Nº ${esc(f.numero)}` : ''}</p>
+      <div class="fp-pasos">${paso('Pedida', true, x.pedida_en)}${paso('Hecha', !!f, f && f.hecha_en)}${paso('Enviada', !!(f && f.enviada_en), f && f.enviada_en)}</div>
+      ${x.estado === 'faltan' ? '<p class="alerta">Faltan los datos del cliente: los completa el encargado en Ventas (🧾 ✎).</p>' : ''}
+      ${x.estado === 'nota' ? '<p class="alerta">La venta se devolvió o cambió: falta hacer la nota de crédito.</p>' : ''}
+      ${f && x.estado === 'hacer' ? '<p class="alerta">La venta cambió: falta facturar la diferencia.</p>' : ''}
+      ${nc.map(e => `<p class="suave">${esc(e.tipo)} Nº ${esc(e.numero)} · hecha ${fc(e.hecha_en)}${e.enviada_en ? ` · enviada ${fc(e.enviada_en)}` : ' · falta enviar'}</p>`).join('')}</div>`; };
+  const bot = (g, t) => `<button type="button" class="${FP.ver === g ? 'activa' : ''}" aria-pressed="${FP.ver === g}" onclick="FP.ver='${g}';render()">${t}</button>`;
+  return `<h1>Facturas pedidas</h1>
+  <div class="panel" id="fp-panel">
+    <div class="cats">${bot('', `Todas ${l.length}`)}${bot('hacer', `Para hacer ${n('hacer')}`)}${bot('enviar', `Falta enviar ${n('enviar')}`)}${bot('enviada', `Enviadas ${n('enviada')}`)}</div>
+    <form class="fila" style="margin-top:10px" onsubmit="event.preventDefault();FP.q=this.q.value.trim();render()"><input name="q" type="search" value="${esc(FP.q)}" placeholder="Cliente, Nº de venta o de factura" aria-label="Buscar" style="flex:1;min-width:0" autocomplete="off"><button class="sec">Buscar</button></form>
+    ${ver.map(item).join('') || `<p class="suave">${l.length ? 'No hay ninguna así.' : 'Todavía no hay facturas pedidas. Aparecen acá cuando se marca «¿Quiere factura? Sí» en Vender.'}</p>`}
+    <p class="suave" style="font-size:12px;margin:10px 0 0">Las que no terminaron, de cualquier fecha, y las enviadas de los últimos 90 días.</p></div>
+  <p><a class="boton sec" href="#ventas">Volver a Ventas</a></p>`;
+}
+
 // Cambiar el vendedor de una venta ya hecha (014): encargado (su local), supervisor, dueño y superadmin
 // Cambiar si la venta lleva factura (022): encargado (su local), supervisor, dueño y superadmin. Queda en el historial.
-function editarFactura(id, actual) {
-  const op = [['', 'Sin marcar', null], ['si', 'Con factura', true], ['no', 'Sin factura', false]];
-  $('fac-' + id).innerHTML = `<select id="fsel-${id}" aria-label="¿Lleva factura?">${op.map(([v, t, b]) => `<option value="${v}" ${b === actual ? 'selected' : ''}>${t}</option>`).join('')}</select>
-    <button class="chico" onclick="cambiarFactura(${id})">Guardar</button> <button class="sec chico" onclick="render()">✕</button>`;
-  $('fsel-' + id).focus();
+// v145: con los datos para la factura A o B, en un cartel (también se abre desde Administración → Facturas para hacer).
+const ETIQ_FAC = { faltan: '<span class="etiqueta sin-stock">🧾 Faltan datos de la factura</span>', hacer: '<span class="etiqueta azul">🧾 Factura para hacer</span>',
+  nota: '<span class="etiqueta sin-stock">🧾 Nota de crédito para hacer</span>', hecha: '<span class="etiqueta azul">🧾 Factura hecha, falta enviar</span>', enviada: '<span class="etiqueta" style="color:var(--ok)">🧾 Factura hecha y enviada</span>' };
+// null = no hay nada nuevo para guardar; false = falta algo; si no, los datos
+function facturaCambiada(antes, pedia, donde) {
+  if (quiereFactura() !== true) return null;
+  const nada = !document.querySelector('input[name=letra]:checked');
+  if (nada && pedia === true && !antes) return null;                         // ventas de antes de la v145: los datos no son obligatorios
+  const d = datosFactura(donde); if (!d) return d;
+  return antes && ['letra', 'documento', 'nombre', 'telefono', 'mail'].every(k => (antes[k] || null) === (d[k] || null)) && (d.letra === 'B' || antes.condicion_iva === d.condicion_iva) ? null : d;
 }
-async function cambiarFactura(id) {
-  const v = $('fsel-' + id).value;
-  try { await rpc('tp_venta_factura', { ...U(), p_id: id, p_factura: v === '' ? null : v === 'si' }); avisar(`Venta #${id}: ${v === 'si' ? 'con factura' : v === 'no' ? 'sin factura' : 'sin marcar'}.`); }
-  catch (e) { avisar(e.message, true); }
-  render();
+async function editarFactura(id) {
+  let x; try { x = await rpc('tp_factura_datos', { ...U(), p_id: id }); } catch (e) { avisar(e.message, true); return render(); }
+  const capa = document.createElement('div'), hecha = x.emitidas.length > 0; capa.className = 'aviso-firme-capa'; capa.id = 'fac-capa';
+  const op = [['', 'Sin marcar', null], ['si', 'Con factura', true], ['no', 'Sin factura', false]];
+  capa.innerHTML = `<div class="aviso-firme fac-cartel" role="dialog" aria-modal="true" aria-labelledby="fc-tit"><h2 id="fc-tit">Factura de la venta #${id}</h2>
+      ${hecha ? `<p class="suave">Ya está hecha: ${esc(x.emitidas.join(' · '))}. Sólo se puede corregir cómo contactar al cliente.</p>` : ''}
+      <div class="medios" style="grid-template-columns:repeat(3,1fr)">${op.map(([v, t, b]) => `<label><input type="radio" name="factura" value="${v}" ${x.quiere_factura === b ? 'checked' : ''} ${hecha ? 'disabled' : ''} onchange="pintarFactura()">${t}</label>`).join('')}</div>
+      ${formFactura(x.datos, hecha)}<p id="fc-estado"></p>
+      <div class="fila" style="gap:8px"><button type="button" class="sec" id="fc-no">Volver</button><button type="button" id="fc-si">Guardar</button></div></div>`;
+  document.body.appendChild(capa); pintarFactura();
+  const cerrar = () => { document.removeEventListener('keydown', tecla); window.removeEventListener('hashchange', cerrar); capa.remove(); };
+  const tecla = e => { if (e.key === 'Escape') cerrar(); };
+  document.addEventListener('keydown', tecla); window.addEventListener('hashchange', cerrar);
+  $('fc-no').onclick = cerrar; $('fc-no').focus();
+  $('fc-si').onclick = async () => {
+    const r = capa.querySelector('input[name=factura]:checked'), q = !r || r.value === '' ? null : r.value === 'si';
+    const d = q ? facturaCambiada(x.datos, x.quiere_factura, 'fc-estado') : null; if (d === false) return;
+    if (q === x.quiere_factura && !d) return cerrar();
+    $('fc-si').disabled = true; $('fc-estado').textContent = 'Guardando…';
+    try { await rpc('tp_venta_factura', { ...U(), p_id: id, p_factura: q, ...(d ? { p_datos: d } : {}) }); }
+    catch (e) { $('fc-estado').innerHTML = `<span class="mal">${esc(e.message)}</span>`; $('fc-si').disabled = false; return; }
+    avisar(`Venta #${id}: ${q ? 'con factura' + (d ? ' ' + d.letra : '') : q === false ? 'sin factura' : 'sin marcar'}.`); cerrar(); FH.contado = 0; render();
+  };
 }
 function elegirVendedor(id, suc, actual) {
   const lista = vendedoresDe(suc, true);
@@ -5442,20 +5785,21 @@ const telVisible = t => !t ? '' : t.length === 10 ? `${t.slice(0, 2)} ${t.slice(
 const waLink = (tel, texto) => tel && tel.length === 10 ? `https://wa.me/549${tel}?text=${encodeURIComponent(texto || '')}` : `https://wa.me/?text=${encodeURIComponent(texto || '')}`;
 const CL = { q: '' };
 async function vClientes() {
-  const lista = CL.q ? await rpc('tp_clientes_buscar', { ...U(), p_q: CL.q }) : [];
+  const todos = es('supervisor'), ve = es('encargado');                      // v145: supervisor o más ve los últimos sin buscar; el vendedor no ve CUIT / DNI
+  const lista = CL.q || todos ? await rpc('tp_clientes_buscar', { ...U(), p_q: CL.q }) : [];
   despues(() => $('cl-q').focus());
   return `<h1>Clientes</h1>
   <form class="panel fila" onsubmit="event.preventDefault();CL.q=this.q.value.trim();render()">
-    <label style="flex:1">Buscar por teléfono (o por nombre)<input id="cl-q" name="q" value="${esc(CL.q)}" inputmode="tel" placeholder="2345-6789, 11 2345…, Ana" autocomplete="off"></label>
+    <label style="flex:1">Buscar por teléfono, nombre${ve ? ', CUIT, DNI o mail' : ''}<input id="cl-q" name="q" value="${esc(CL.q)}" placeholder="11 2345-6789, Ana…" autocomplete="off"></label>
     <button>Buscar</button>
   </form>
   <div class="panel tabla-scroll">
-    ${!CL.q ? '<p class="suave">Escribí al menos 3 números del teléfono. Los clientes se guardan solos cuando se carga el teléfono al vender.</p>'
-      : `<table><tr><th>Teléfono</th><th>Nombre</th><th class="n">Compras</th><th class="n">Total</th><th>Última compra</th><th></th></tr>
-        ${lista.map(c => `<tr><td><a href="#cliente/${c.id}">${esc(telVisible(c.telefono))}</a></td><td>${esc(c.nombre || '—')}</td>
+    ${!CL.q && !lista.length ? '<p class="suave">Escribí al menos 3 números del teléfono o 3 letras del nombre. Los clientes se guardan solos al vender: con el teléfono, o con los datos de la factura.</p>'
+      : `${CL.q ? '' : '<p class="suave" style="margin-top:0">Los últimos que compraron.</p>'}<table><tr><th>Nombre</th><th>Teléfono</th>${ve ? '<th>CUIT / DNI</th>' : ''}<th class="n">Compras</th><th class="n">Total</th><th>Última compra</th><th></th></tr>
+        ${lista.map(c => `<tr><td><a href="#cliente/${c.id}">${esc(c.nombre || 'Sin nombre')}</a></td><td style="white-space:nowrap">${esc(telVisible(c.telefono) || '—')}</td>${ve ? `<td style="white-space:nowrap">${esc(cuitVisible(c.documento) || '—')}</td>` : ''}
           <td class="n">${c.compras}</td><td class="n">${fmt(c.total)}</td><td>${c.ultima ? fc(c.ultima) : '—'}</td>
           <td><a class="boton sec chico" href="#cliente/${c.id}">Ver compras</a></td></tr>`).join('')
-          || '<tr><td colspan="6" class="suave">No hay clientes con esos datos.</td></tr>'}</table>`}
+          || '<tr><td colspan="7" class="suave">No hay clientes con esos datos.</td></tr>'}</table>`}
   </div>`;
 }
 async function vCliente(id) {
@@ -5463,10 +5807,13 @@ async function vCliente(id) {
   const c = d.cliente;
   return `<h1>${esc(c.nombre || 'Cliente')} <span class="suave" style="font-size:16px">${esc(telVisible(c.telefono))}</span></h1>
   <div class="panel fila">
-    <a class="boton wsp" style="background:#1f8f4e;border-color:#1f8f4e" href="${waLink(c.telefono, `Hola${c.nombre ? ' ' + c.nombre : ''}, te escribimos de TechPoint.`)}" target="_blank" rel="noopener">Escribirle por WhatsApp</a>
-    <span class="suave">Cliente desde ${fc(c.desde)} · ${d.ventas.filter(v => v.tipo === 'venta' && !v.anulada).length} compras</span>
+    ${c.telefono ? `<a class="boton wsp" style="background:#1f8f4e;border-color:#1f8f4e" href="${waLink(c.telefono, `Hola${c.nombre ? ' ' + c.nombre : ''}, te escribimos de TechPoint.`)}" target="_blank" rel="noopener">Escribirle por WhatsApp</a>` : ''}
+    ${c.mail ? `<a class="boton sec" href="${esc(`mailto:${encodeURIComponent(c.mail)}`)}">Escribirle por mail</a>` : ''}
+    <span class="suave">Cliente desde ${fc(c.desde)} · ${plural(d.ventas.filter(v => v.tipo === 'venta' && !v.anulada).length, 'compra', 'compras')}</span>
     <a class="boton sec" href="#clientes">Volver</a>
   </div>
+  ${c.documento ? `<div class="panel" id="cli-factura"><h2>Datos para la factura</h2><p style="margin:0">${c.documento.length === 11 ? 'CUIT' : 'DNI'} <b>${esc(cuitVisible(c.documento))}</b>${[c.condicion_iva, c.mail].filter(Boolean).map(x => ' · ' + esc(x)).join('')}</p>
+    <p class="suave" style="margin:6px 0 0">Son los de la última factura que pidió. Se corrigen solos cuando pide otra con datos nuevos.</p></div>` : ''}
   <div class="panel tabla-scroll"><h2>Compras</h2>
     <table><tr><th>#</th><th>Fecha</th><th>Local</th><th>Vendedor</th><th>Detalle</th><th class="n">Total</th><th></th></tr>
       ${d.ventas.map(v => `<tr class="${v.anulada ? 'anulada' : ''}"><td>${v.id}</td><td>${fc(v.fecha)}</td><td>${esc(v.sucursal)}</td><td>${esc(v.vendedor || '')}</td>
